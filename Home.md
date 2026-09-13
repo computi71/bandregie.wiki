@@ -4,10 +4,6 @@ What Bandregie is and how to install it the first time is in the
 [README](https://github.com/computi71/bandregie#readme). These pages are the
 long version: what an operator needs once it runs.
 
-They are kept here and nowhere else. A second copy in the repository would
-drift away from this one, and a handbook that contradicts itself is worse than
-one that is a little out of date.
-
 ## Setting it up
 
 - **[Installation](Installation)** — database, code, web server, PHP limits,
@@ -19,8 +15,7 @@ one that is a little out of date.
 
 ## Keeping it running
 
-- **[Running an instance](Running-an-instance)** — the release path, version
-  numbers, the service worker, translations and seeds.
+- **[Updating](Updating)** — bringing an existing instance to a new version.
 - **[Scheduled jobs](Scheduled-jobs)** — what runs by itself, what needs a
   cron, how to see whether it ran.
 - **[Backups and encryption](Backups-and-encryption)** — automatic backups,
