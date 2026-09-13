@@ -9,7 +9,7 @@ limits, permissions and TLS are the same as in the
   "primaryColor": "#f8fafc", "primaryTextColor": "#0f172a", "primaryBorderColor": "#cbd5e1",
   "lineColor": "#94a3b8", "edgeLabelBackground": "#f8fafc"
 }} }%%
-flowchart TD
+flowchart LR
   A[git push] --> B{Path to the server}
   B -- checkout --> C[git pull]
   B -- Plesk --> D[fetch]

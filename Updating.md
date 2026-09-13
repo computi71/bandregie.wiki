@@ -9,7 +9,7 @@ twice.
   "primaryColor": "#f8fafc", "primaryTextColor": "#0f172a", "primaryBorderColor": "#cbd5e1",
   "lineColor": "#94a3b8", "edgeLabelBackground": "#f8fafc"
 }} }%%
-flowchart TD
+flowchart LR
   A[New version] --> B{Installed how?}
   B -- files --> C[Copy files over]
   B -- git --> D[git pull]
