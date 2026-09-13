@@ -5,6 +5,29 @@ has the short one; if you just want to see whether the thing runs, start there.
 
 The steps are in the order they need to happen.
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {
+  "primaryColor": "#f8fafc", "primaryTextColor": "#0f172a", "primaryBorderColor": "#cbd5e1",
+  "lineColor": "#94a3b8", "edgeLabelBackground": "#f8fafc"
+}} }%%
+flowchart LR
+  A[Database] --> B["Files, data/ writable"] --> C[app/config.php] --> D{Web server}
+  D -- nginx --> E["try_files to index.php"]
+  D -- Apache --> F[".htaccess, mod_rewrite"]
+  E --> G[Open the page]
+  F --> G
+
+  classDef step fill:#f8fafc,stroke:#cbd5e1,color:#0f172a;
+  classDef ask fill:#ffffff,stroke:#94a3b8,color:#0f172a;
+  classDef goal fill:#e0e7ff,stroke:#818cf8,color:#1e1b4b;
+  class A,B,C,E,F step;
+  class D ask;
+  class G goal;
+```
+
+The first request creates the tables and asks for the first account; nothing is
+set up by hand in the database.
+
 ## 1. Database
 
 ```sql
