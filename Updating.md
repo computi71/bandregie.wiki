@@ -6,8 +6,8 @@ twice.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {
-  "primaryColor": "#1d4ed8", "primaryTextColor": "#ffffff", "primaryBorderColor": "#1e40af",
-  "lineColor": "#64748b", "edgeLabelBackground": "#ffffff", "tertiaryTextColor": "#0f172a"
+  "primaryColor": "#f8fafc", "primaryTextColor": "#0f172a", "primaryBorderColor": "#cbd5e1",
+  "lineColor": "#94a3b8", "edgeLabelBackground": "#f8fafc"
 }} }%%
 flowchart TD
   A[New version] --> B{Installed how?}
@@ -20,12 +20,12 @@ flowchart TD
   F --> G[Migrations run]
   G --> H[Check VERSION]
 
-  classDef step fill:#1d4ed8,stroke:#1e40af,color:#fff;
-  classDef ask fill:#b45309,stroke:#92400e,color:#fff;
-  classDef gate fill:#0f766e,stroke:#115e59,color:#fff;
-  class C,D,E,G step;
+  classDef step fill:#f8fafc,stroke:#cbd5e1,color:#0f172a;
+  classDef ask fill:#ffffff,stroke:#94a3b8,color:#0f172a;
+  classDef goal fill:#e0e7ff,stroke:#818cf8,color:#1e1b4b;
+  class A,C,D,E,F,G step;
   class B ask;
-  class A,F,H gate;
+  class H goal;
 ```
 
 ## By hand
