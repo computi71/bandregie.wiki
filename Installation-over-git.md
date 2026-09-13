@@ -64,6 +64,36 @@ cat /var/www/vhosts/<domain>/<repo>/VERSION
 In the extension, "Deployment mode: automatic" does both steps on every push;
 "manual" leaves the second one to you.
 
+Two things bite when the repository is created from the command line:
+
+**The target directory has to exist first.** Creating the repository in
+automatic mode against a path that is not there fails with `fatal: this
+operation must be run in a work tree`, and leaves a half-made repository behind
+that has to be removed by hand. Create the directory as the domain's system
+user, create the repository in manual mode, then fetch and deploy once:
+
+```
+sudo -u <domain-user> mkdir -p /var/www/vhosts/<domain>/bandregie
+plesk ext git --create -domain <domain> -name bandregie   -deployment-path /bandregie   -remote-url https://github.com/computi71/bandregie.git   -active-branch main -deployment-mode manual
+plesk ext git --fetch  -domain <domain> -name bandregie
+plesk ext git --deploy -domain <domain> -name bandregie
+```
+
+**The document root is given relative to the domain directory.** Bandregie is
+served from `httpdocs` *inside* the checkout, so the domain has to point there:
+
+```
+plesk bin site --update <domain> -www-root /bandregie/httpdocs
+```
+
+Passing the full path instead doubles it — Plesk stores
+`/var/www/vhosts/<domain>/var/www/vhosts/<domain>/bandregie/httpdocs` and the
+site answers with the default page. Check what was stored:
+
+```
+plesk db -Ne 'SELECT h.www_root FROM domains d JOIN hosting h ON h.dom_id = d.id WHERE d.name = "<domain>"'
+```
+
 ## What to watch
 
 - `data/` is written at runtime — uploads, attachments, backups — and must
