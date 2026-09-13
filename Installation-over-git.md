@@ -14,15 +14,14 @@ flowchart LR
   B -- checkout --> C[git pull]
   B -- Plesk --> D[fetch]
   D --> E[deploy]
-  C --> F[Open a page]
+  C --> F["Open a page: migrations run"]
   E --> F
-  F --> G[Migrations run]
-  G --> H[Check VERSION]
+  F --> H[Check VERSION]
 
   classDef step fill:#f8fafc,stroke:#cbd5e1,color:#0f172a;
   classDef ask fill:#ffffff,stroke:#94a3b8,color:#0f172a;
   classDef goal fill:#e0e7ff,stroke:#818cf8,color:#1e1b4b;
-  class A,C,D,E,F,G step;
+  class A,C,D,E,F step;
   class B ask;
   class H goal;
 ```
