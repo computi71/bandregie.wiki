@@ -68,12 +68,3 @@ Three consequences worth knowing before you edit one:
    permission area; a missing text is printed as its own key, in plain sight.
    Each area may have a second paragraph under `help_<area>_2` — that is the
    cheap way to add a topic without rewriting a grown text six times.
-
-## Before you call it done
-
-- Run the page in a browser, not only in your head. Server-rendered HTML proves
-  nothing about whether a thing can be tapped.
-- Check the phone width. 375 px is the yardstick; a control people press
-  repeatedly wants roughly 44 px.
-- Check the failure case too: wrong input, missing right, empty list, no signal.
-- Remove your test data. Accounts, rows, files — all of it.

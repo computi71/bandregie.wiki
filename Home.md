@@ -24,13 +24,3 @@ no second copy: two handbooks drift apart, and one that contradicts itself is
 worse than one that is a little out of date. What belongs in the
 [README](https://github.com/computi71/bandregie#readme) instead is what the
 application is and how to install it the first time.
-
-## House rules
-
-- **Nothing private in here.** This wiki is as public as the repository. No host
-  names, no addresses, no keys, no band data — describe the pattern, not your
-  server.
-- **English**, like the rest of the repository. The application's interface is
-  German plus five translations; the documentation is not.
-- If you change behaviour, change the page that describes it **in the same
-  change**. A handbook that lies is worse than no handbook.
