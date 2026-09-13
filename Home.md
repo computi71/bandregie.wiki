@@ -1,26 +1,24 @@
-# Bandregie — operator's handbook
+# Running Bandregie
 
-This wiki is for **running** an instance. What the application does and how to
-install it for the first time is in the
-[README](https://github.com/computi71/bandregie#readme); repeating it here would
-only give it a second place to go stale.
+I wrote Bandregie for my own band and put it out because other bands have the
+same evenings: a gig in three weeks, a setlist that changed yesterday, and a
+hall with no signal. What the application *is* and how to install it the first
+time is in the [README](https://github.com/computi71/bandregie#readme). These
+pages are the other half — what I need to know once it runs.
 
-What belongs here is the knowledge you need *after* the first install: how a
-change reaches production, what runs on a schedule, and what to look at when
-something behaves oddly.
+I keep them here and nowhere else. A second copy in the repository would drift
+away from this one, and a handbook that contradicts itself is worse than one
+that is a little out of date.
 
 ## Pages
 
-- **[Running an instance](Running-an-instance)** — the release path, version
-  numbers, the service worker, and the rules that keep translations from
-  fighting each other.
-- **[Scheduled jobs](Scheduled-jobs)** — what runs by itself, what needs a cron,
-  and how to tell whether it ran.
-- **[Troubleshooting](Troubleshooting)** — the symptoms that have actually come
-  up, with the cause behind each one.
+- **[Running an instance](Running-an-instance)** — how a change reaches the
+  band, what a deploy really takes, and the two or three things that will bite
+  you if you skip them.
+- **[Scheduled jobs](Scheduled-jobs)** — what runs on its own, what needs a
+  cron, and how to see whether it happened.
+- **[Troubleshooting](Troubleshooting)** — the things that have actually gone
+  wrong here, and what was behind them.
 
-**This is where the handbook is kept.** The repository points here and carries
-no second copy: two handbooks drift apart, and one that contradicts itself is
-worse than one that is a little out of date. What belongs in the
-[README](https://github.com/computi71/bandregie#readme) instead is what the
-application is and how to install it the first time.
+If you run your own instance and something in here is wrong or missing, say so
+in an issue. I would rather fix a page than answer the same question twice.

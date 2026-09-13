@@ -1,32 +1,33 @@
 # Troubleshooting
 
-Symptoms that have actually come up, with the cause behind each one. The order
-is roughly "how often".
+Things that have actually gone wrong here, and what was behind them. Roughly in
+the order of how often.
 
 ## The number on the app icon disappears
 
-It can only change two ways: a push arrives, or the application is opened. If
-neither happened, nothing repainted it — and iOS clears the badge on its own in
-quiet stretches (a restart does it, and so does swiping the notifications away).
+It can only change two ways: a push arrives, or somebody opens the application.
+If neither happened, nothing repainted it — and iOS clears the badge on its own
+in quiet stretches. A restart does it, and so does swiping the notifications
+away.
 
-Check, in this order:
+What I check, in this order:
 
-1. **Was anything sent at all?** A change written straight into the database
+1. **Was anything sent at all?** A change I write straight into the database
    bypasses the notification layer on purpose and sends nothing.
 2. **Is the session still alive?** Without a session the app fetches no count,
    refreshes no push subscription and never learns that the browser rotated one.
    PHP's default `session.gc_maxlifetime` is 1440 seconds — 24 minutes of
    inactivity. *Stay signed in* is the answer; it lasts 90 days and slides on
    every use.
-3. **Is the subscription alive?** A successful delivery stamps it. A subscription
-   that has not been delivered to for a long time is usually a device whose push
-   channel the platform has discarded — re-allow notifications on that device and
-   a fresh channel is created.
+3. **Is the subscription alive?** A successful delivery stamps it. One that has
+   not been delivered to for a long time is usually a device whose push channel
+   the platform discarded — allowing notifications again on that device creates
+   a fresh one.
 
 A web application cannot refresh a badge in the background on iOS: every push
-must show a visible notification, and silent refresh pushes are not allowed.
-A daily reminder — sent only when something is actually open — is the honest
-way to keep the number standing.
+must show a visible notification, and silent refresh pushes are not allowed. A
+daily reminder, sent only when something is actually open, is the honest way to
+keep the number standing.
 
 ## A push is not delivered
 
@@ -42,22 +43,22 @@ A **start password expires after seven days**. It travels in plain text and
 stays in every mailbox the mail passed through. An expired one is refused
 *after* the password check — refusing earlier would tell a stranger which
 address has an account — and the message says what to do: an administrator uses
-*Send access details* in the member list, which mints a new one.
+*Zugangsdaten senden* in the member list, which mints a new one.
 
 That button only appears for accounts that have **never signed in**. After a
 first sign-in it would not be a resend but a reset, and the password field next
 to it already does that.
 
-## An administrator cannot see the treasury or the mailbox
+## An administrator cannot see the cash box or the mailbox
 
-By design. Two areas are never handed out by rank: running a band is not the
-same as running its money or reading its post. They have to be granted per
-account, in the member list — including to administrators, including to the one
-who installed the thing.
+That is deliberate. Two areas are never handed out by rank: running a band is
+not the same as running its money or reading its post. They have to be granted
+per account in the member list — including to administrators, including to
+whoever installed the thing.
 
-A freshly created administrator therefore starts with neither. That is the point
-of marking them explicit, and it is worth saying out loud when a new admin
-joins.
+A freshly created administrator therefore starts with neither. That is the
+point of marking them explicit, and it is worth saying out loud when somebody
+new joins.
 
 ## The help page shows something like `help_something`
 
