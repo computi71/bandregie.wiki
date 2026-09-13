@@ -5,15 +5,28 @@ limits, permissions and TLS are the same as in the
 [classic installation](Installation) — only the way the files arrive differs.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {
+  "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+  "fontSize": "15px",
+  "primaryColor": "#1d4ed8", "primaryTextColor": "#ffffff", "primaryBorderColor": "#1d4ed8",
+  "lineColor": "#64748b", "tertiaryColor": "#0f172a"
+}} }%%
 flowchart TD
-  A[git push to the repository] --> B{how does the server get it?}
-  B -- checkout on the server --> C[git pull in the document root]
-  B -- Plesk git extension --> D[plesk ext git --fetch]
-  D --> E[plesk ext git --deploy]
-  C --> F[first request]
+  A(["git push"]) --> B{"Weg zum Server"}
+  B -- "Checkout" --> C["git pull"]
+  B -- "Plesk" --> D["plesk ext git --fetch"]
+  D --> E["plesk ext git --deploy"]
+  C --> F(["Eine Seite aufrufen"])
   E --> F
-  F --> G[migrations in app/bootstrap.php run]
-  G --> H[read VERSION from the deployed directory]
+  F --> G["Migrationen laufen"]
+  G --> H(["VERSION prüfen"])
+
+  classDef schritt fill:#1d4ed8,stroke:#1d4ed8,color:#ffffff,rx:6,ry:6;
+  classDef frage fill:#b45309,stroke:#b45309,color:#ffffff;
+  classDef tor fill:#0f766e,stroke:#0f766e,color:#ffffff;
+  class C,D,E,G schritt;
+  class B frage;
+  class A,F,H tor;
 ```
 
 ## Checkout on the server

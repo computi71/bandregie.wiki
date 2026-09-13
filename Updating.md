@@ -5,16 +5,29 @@ An update replaces files. The database follows by itself: the migrations in
 twice.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {
+  "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+  "fontSize": "15px",
+  "primaryColor": "#1d4ed8", "primaryTextColor": "#ffffff", "primaryBorderColor": "#1d4ed8",
+  "lineColor": "#64748b", "tertiaryColor": "#0f172a"
+}} }%%
 flowchart TD
-  A[new version] --> B{how was it installed?}
-  B -- files copied --> C[copy files over,<br/>keep data/ and app/config.php]
-  B -- git checkout --> D[git pull]
-  B -- Plesk --> E[--fetch, then --deploy]
-  C --> F[open any page]
+  A(["Neue Fassung"]) --> B{"Wie installiert?"}
+  B -- "Dateien kopiert" --> C["Dateien ersetzen"]
+  B -- "git-Checkout" --> D["git pull"]
+  B -- "Plesk" --> E["fetch, dann deploy"]
+  C --> F(["Eine Seite aufrufen"])
   D --> F
   E --> F
-  F --> G[migrations run]
-  G --> H[check VERSION in the served directory]
+  F --> G["Migrationen laufen"]
+  G --> H(["VERSION prüfen"])
+
+  classDef schritt fill:#1d4ed8,stroke:#1d4ed8,color:#ffffff,rx:6,ry:6;
+  classDef frage fill:#b45309,stroke:#b45309,color:#ffffff;
+  classDef tor fill:#0f766e,stroke:#0f766e,color:#ffffff;
+  class C,D,E,G schritt;
+  class B frage;
+  class A,F,H tor;
 ```
 
 ## By hand
