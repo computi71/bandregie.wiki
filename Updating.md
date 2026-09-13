@@ -6,28 +6,26 @@ twice.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {
-  "fontFamily": "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
-  "fontSize": "15px",
-  "primaryColor": "#1d4ed8", "primaryTextColor": "#ffffff", "primaryBorderColor": "#1d4ed8",
-  "lineColor": "#64748b", "tertiaryColor": "#0f172a"
+  "primaryColor": "#1d4ed8", "primaryTextColor": "#ffffff", "primaryBorderColor": "#1e40af",
+  "lineColor": "#64748b", "edgeLabelBackground": "#ffffff", "tertiaryTextColor": "#0f172a"
 }} }%%
 flowchart TD
-  A(["Neue Fassung"]) --> B{"Wie installiert?"}
-  B -- "Dateien kopiert" --> C["Dateien ersetzen"]
-  B -- "git-Checkout" --> D["git pull"]
-  B -- "Plesk" --> E["fetch, dann deploy"]
-  C --> F(["Eine Seite aufrufen"])
+  A[New version] --> B{Installed how?}
+  B -- files --> C[Copy files over]
+  B -- git --> D[git pull]
+  B -- Plesk --> E[fetch, then deploy]
+  C --> F[Open a page]
   D --> F
   E --> F
-  F --> G["Migrationen laufen"]
-  G --> H(["VERSION prüfen"])
+  F --> G[Migrations run]
+  G --> H[Check VERSION]
 
-  classDef schritt fill:#1d4ed8,stroke:#1d4ed8,color:#ffffff,rx:6,ry:6;
-  classDef frage fill:#b45309,stroke:#b45309,color:#ffffff;
-  classDef tor fill:#0f766e,stroke:#0f766e,color:#ffffff;
-  class C,D,E,G schritt;
-  class B frage;
-  class A,F,H tor;
+  classDef step fill:#1d4ed8,stroke:#1e40af,color:#fff;
+  classDef ask fill:#b45309,stroke:#92400e,color:#fff;
+  classDef gate fill:#0f766e,stroke:#115e59,color:#fff;
+  class C,D,E,G step;
+  class B ask;
+  class A,F,H gate;
 ```
 
 ## By hand
