@@ -19,11 +19,11 @@ something behaves oddly.
 - **[Troubleshooting](Troubleshooting)** — the symptoms that have actually come
   up, with the cause behind each one.
 
-> The same four pages also live in the repository under
-> [`docs/operations`](https://github.com/computi71/bandregie/tree/main/docs/operations).
-> They were written there first, while this wiki did not exist yet. Keep one of
-> the two as the source and copy from it — two handbooks that drift apart are
-> worse than one that is a little out of date.
+**This is where the handbook is kept.** The repository points here and carries
+no second copy: two handbooks drift apart, and one that contradicts itself is
+worse than one that is a little out of date. What belongs in the
+[README](https://github.com/computi71/bandregie#readme) instead is what the
+application is and how to install it the first time.
 
 ## House rules
 
