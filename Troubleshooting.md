@@ -1,7 +1,7 @@
 # Troubleshooting
 
-Things that have actually gone wrong here, and what was behind them. Roughly in
-the order of how often.
+Symptoms that have come up in this project, and what was behind each. Roughly
+in the order of how often.
 
 ## The number on the app icon disappears
 
@@ -10,9 +10,9 @@ If neither happened, nothing repainted it — and iOS clears the badge on its ow
 in quiet stretches. A restart does it, and so does swiping the notifications
 away.
 
-What I check, in this order:
+What to check, in this order:
 
-1. **Was anything sent at all?** A change I write straight into the database
+1. **Was anything sent at all?** A change written straight into the database
    bypasses the notification layer on purpose and sends nothing.
 2. **Is the session still alive?** Without a session the app fetches no count,
    refreshes no push subscription and never learns that the browser rotated one.

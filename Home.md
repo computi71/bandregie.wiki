@@ -1,24 +1,34 @@
 # Running Bandregie
 
-I wrote Bandregie for my own band and put it out because other bands have the
-same evenings: a gig in three weeks, a setlist that changed yesterday, and a
-hall with no signal. What the application *is* and how to install it the first
-time is in the [README](https://github.com/computi71/bandregie#readme). These
-pages are the other half — what I need to know once it runs.
+What Bandregie is and how to install it the first time is in the
+[README](https://github.com/computi71/bandregie#readme). These pages are the
+long version: what an operator needs once it runs.
 
-I keep them here and nowhere else. A second copy in the repository would drift
-away from this one, and a handbook that contradicts itself is worse than one
-that is a little out of date.
+They are kept here and nowhere else. A second copy in the repository would
+drift away from this one, and a handbook that contradicts itself is worse than
+one that is a little out of date.
 
-## Pages
+## Setting it up
 
-- **[Running an instance](Running-an-instance)** — how a change reaches the
-  band, what a deploy really takes, and the two or three things that will bite
-  you if you skip them.
-- **[Scheduled jobs](Scheduled-jobs)** — what runs on its own, what needs a
-  cron, and how to see whether it happened.
-- **[Troubleshooting](Troubleshooting)** — the things that have actually gone
-  wrong here, and what was behind them.
+- **[Installation](Installation)** — database, code, web server, PHP limits,
+  permissions, TLS, first run.
+- **[Mail, address search and push](Mail-address-search-and-push)** —
+  everything that leaves the server, and how to switch it off.
+- **[Signing in](Signing-in)** — password, passkey, second factor, staying
+  signed in.
 
-If you run your own instance and something in here is wrong or missing, say so
-in an issue. I would rather fix a page than answer the same question twice.
+## Keeping it running
+
+- **[Running an instance](Running-an-instance)** — the release path, version
+  numbers, the service worker, translations and seeds.
+- **[Scheduled jobs](Scheduled-jobs)** — what runs by itself, what needs a
+  cron, how to see whether it ran.
+- **[Backups and encryption](Backups-and-encryption)** — automatic backups,
+  encryption at rest, restoring on a new server.
+- **[Tax figures](Tax-figures)** — what the application computes, and what it
+  does not.
+- **[Troubleshooting](Troubleshooting)** — symptoms that have come up in this
+  project, with the cause behind each.
+
+Something wrong or missing? Open an issue — a corrected page saves the next
+question.
